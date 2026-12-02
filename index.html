@@ -5,7 +5,7 @@
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Astronomy</title>
-    <link rel='stylesheet' href='style.css'>
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
@@ -45,7 +45,24 @@
                 <img src="A_Multi-Wavelength_View_of_Radio_Galaxy_Hercules_A.jpg" alt="5">
             </div>
         </div>
-        <h1>Travel to space.</h1>
+        <h1>Let us use science to engage better with the universe</h1>
+
+        <img src="bio.png" alt="" class="bio">
+        
+        <div class="tr">
+            <h2>My favorite images</h2>
+            <div class="imgo">
+                <img src="galb.gif" alt="1">
+                <img src="gabb.png" alt="2">
+                <img src="aks.jpg" alt="3">
+                <img src="noron.jpg" alt="4">
+                <img src="galb.gif" alt="5">
+                <img src="gabb.png" alt="1">
+                <img src="aks.jpg" alt="2">
+                <img src="noron.jpg" alt="3">
+                <img src="galb.gif" alt="1">
+            </div>
+        </div>
 
     </main>
     <div style="min-height: 10000px;"></div>
@@ -68,41 +85,16 @@
         }
         type();
 
+        
 
 
 
-        let lastY = 0;
-        let lastTime = 0;
-        const COOLDOWN = 1200;
+
+        
 
         window.addEventListener('scroll', () => {
-            const now = Date.now();
-            const y = window.scrollY;
-            const diff = Math.abs(y - lastY);
-            lastY = y;
-
-            if (diff > 10 && now - lastTime > COOLDOWN) {
-                lastTime = now;
-                spawnMeteor();
-            }
+            document.body.classList.toggle('scrolled', window.scrollY > 750);
         });
-
-        function spawnMeteor() {
-            const m = document.createElement('div');
-            m.className = 'meteor';
-
-            const rot = 40 + Math.random() * 10;
-            const dur = 0.9 + Math.random() * 1;
-            const startX = Math.random() * 40;
-
-            m.style.setProperty('--rot', rot + 'deg');
-            m.style.left = startX + 'vw';
-            m.style.top = '-5vh';
-            m.style.animation = `fly ${dur}s ease-out forwards`;
-
-            document.body.appendChild(m);
-            setTimeout(() => m.remove(), dur * 1000 + 100);
-        }
     </script>
 </body>
 
